@@ -8,7 +8,7 @@
 <body>
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]([0-9.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
