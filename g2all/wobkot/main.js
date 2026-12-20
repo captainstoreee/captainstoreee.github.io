@@ -36,18 +36,18 @@ const logger = {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+  if (m) m.innerHTML = "GOLDHEN STATUS: LOADED — GoldHEN v2.4b18.14";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.innerHTML = "GOLDHEN STATUS: FAILED — Restart Your Console ...";
     m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
+  if (m) m.innerHTML = "GOLDHEN STATUS: ALREADY LOADED — GoldHEN is active";
 }
 
 window.onerror = function (message, source, line, column, error) {
