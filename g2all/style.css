@@ -17,26 +17,39 @@ body {
 }
 #msgs {
     position: fixed;
-    z-index: 5;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    z-index: 20;
+    left: 4%;
+    right: 4%;
+    bottom: 18px;
+    height: 18px;
     box-sizing: border-box;
-    width: 100%;
-    min-height: 68px;
-    margin: 0;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 8, 20, .88);
-    border-top: 2px solid #168fff;
-    color: #fff;
-    font-size: clamp(18px, 2.8vw, 28px);
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: center;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 20px;
+    background: rgba(0,0,0,.72);
+    box-shadow: 0 0 12px rgba(0,145,255,.65);
 }
-h1 { font-family: Arial, Helvetica, sans-serif; font-weight: normal; }
-a { text-decoration: none; }
-hr { display: none; }
+#goldhen-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,#087bff,#00e5ff);
+}
+#msgs.loading #goldhen-fill {
+    width: 38%;
+    animation: goldhen-loading 1.35s ease-in-out infinite;
+}
+#msgs.loaded #goldhen-fill {
+    width: 100%;
+    background: linear-gradient(90deg,#00c853,#8cff00);
+    animation: none;
+}
+#msgs.failed #goldhen-fill {
+    width: 100%;
+    background: #e53935;
+    animation: none;
+}
+@keyframes goldhen-loading {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(290%); }
+}
