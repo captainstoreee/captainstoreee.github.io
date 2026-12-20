@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" manifest="offline-v4.appcache">
+<html lang="en" manifest="wobkot.manifest">
 <head>
 <title>Captain Store | PS4 GoldHEN Host</title>
 <meta charset="UTF-8">
@@ -21,80 +21,64 @@
 </main>
 <script>
 (function () {
-  var status = document.getElementById("msgs");
-  var app = window.applicationCache;
   var ua = navigator.userAgent;
-  var match = ua.match(/PlayStation 4[ /]([\d.]+)/i);
-  var isPS4 = !!match;
-  var fw = isPS4 ? parseFloat(match[1]) : 0;
-  var launched = false;
+  var match = ua.match(/PlayStation 4[ /]([\\d.]+)/i);
+  var isPS4 = match !== null;
+  var fwVersion = isPS4 ? match[1] : "Unknown";
+  var fw = isPS4 ? parseFloat(fwVersion) : 0;
+  var app = window.applicationCache;
 
   function show(message, state) {
-    status.textContent = message;
-    status.setAttribute("data-state", state || "loading");
+    var el = document.getElementById("msgs");
+    if (el) {
+      el.textContent = message;
+      el.setAttribute("data-state", state || "loading");
+    }
   }
 
-  function launchHost() {
-    if (launched) return;
-    launched = true;
-
-    if (!isPS4) {
-      show("CAPTAIN STORE HOST — PREVIEW MODE", "success");
-      return;
-    }
-
-    if (fw === 14.04) {
-      show("FIRMWARE 14.04 — USE THE 14.04 HOST PAGE", "warning");
-      window.location.replace("1404hen/index.html");
-      return;
-    }
-
-    if (!((fw === 5.05 || fw === 5.07) ||
-          (fw >= 7.00 && fw <= 8.52) ||
-          (fw >= 9.00 && fw <= 14.02))) {
-      show("UNSUPPORTED FIRMWARE: " + match[1], "error");
-      return;
-    }
-
-    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
+  function load(src, module) {
     var script = document.createElement("script");
-    if (fw >= 7.00 && fw <= 8.52) {
-      script.type = "module";
-      script.src = "700/alert.js";
-    } else if (fw === 5.05 || fw === 5.07) {
-      script.src = "505/exploit.js";
-    } else {
-      script.src = "wobkot/main.js";
-    }
+    if (module) script.type = "module";
+    script.src = src;
     script.onerror = function () {
-      show("GOLDHEN ERROR: COULD NOT LOAD " + script.src, "error");
+      show("GOLDHEN ERROR: CONTENT NOT FOUND — " + src, "error");
     };
     document.head.appendChild(script);
   }
 
-  // Start the host immediately. AppCache must never block online exploit startup.
-  launchHost();
+  if (!isPS4) {
+    show("CAPTAIN STORE HOST — PS4 ONLY", "success");
+    return;
+  }
 
-  // Update/install the offline cache in the background without replacing
-  // the live GoldHEN status message.
-  if (app) {
-    app.addEventListener("checking", function () {
-      if (!launched) show("CHECKING CAPTAIN STORE OFFLINE FILES...", "loading");
-    });
-    app.addEventListener("downloading", function () {
-      if (!launched) show("DOWNLOADING OFFLINE FILES...", "loading");
-    });
-    app.addEventListener("progress", function (e) {
-      if (!launched && e.lengthComputable && e.total > 0) {
-        show("INSTALLING OFFLINE CACHE: " + Math.round(e.loaded / e.total * 100) + "%", "loading");
-      }
-    });
-    app.addEventListener("error", function () {
-      if (!launched) show("OFFLINE CACHE UPDATE FAILED — ONLINE HOST WILL STILL START.", "warning");
-    });
-    try {
-      if (app.status === 0 || app.status === 4) app.update();
-    } catch (e) {}
+  if ((app && app.status === 0) || !app) {
+    if (fw >= 9.00 && fw <= 14.02) {
+      show("OFFLINE CACHE NOT INSTALLED — OPENING INSTALLER", "loading");
+      window.location.replace("cachewobkot.html");
+    } else if (fw === 5.05 || fw === 5.07) {
+      window.location.replace("cache505.html");
+    } else if (fw >= 7.00 && fw <= 8.52) {
+      window.location.replace("cache700.html");
+    } else {
+      show("UNSUPPORTED FIRMWARE: " + fwVersion, "error");
+    }
+    return;
+  }
+
+  if (fw === 14.04) {
+    show("FIRMWARE 14.04 — OPENING COMPATIBLE HOST", "loading");
+    window.location.replace("1404hen/index.html");
+  } else if (fw === 5.05 || fw === 5.07) {
+    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
+    load("505/exploit.js", false);
+  } else if (fw >= 7.00 && fw <= 8.52) {
+    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
+    load("700/alert.js", true);
+  } else if (fw >= 9.00 && fw <= 14.02) {
+    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
+    load("wobkot/main.js", false);
+  } else {
+    show("UNSUPPORTED FIRMWARE: " + fwVersion, "error");
   }
 })();
 </script>
