@@ -35,6 +35,8 @@ function setHostStatus(state, message) {
   bar.setAttribute('data-status', state);
   bar.setAttribute('aria-label', message);
   bar.title = message;
+  var statusText = document.getElementById('goldhen-status');
+  if (statusText) statusText.textContent = message;
   if (!document.getElementById('goldhen-fill')) {
     var fill = document.createElement('div');
     fill.id = 'goldhen-fill';
