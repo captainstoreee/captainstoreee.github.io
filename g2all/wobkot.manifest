@@ -1,19 +1,21 @@
-CACHE MANIFEST
-# Captain Store offline cache - revision 8
+CACHE MANIFEST 
 
 CACHE:
+GoldHEN.svg
+style.css
+goldhen_2.4b19.bin
 index.html
+wobkot\kernel.js
+wobkot\main.js
+wobkot\misc.js
+wobkot\userland.js
+wobkot\worker.js
+wobkot\ps4\afterglow.js
+wobkot\ps4\impl.js
+
 cachewobkot.html
 host.css
 ../captain-banner.jpg
-goldhen_2.4b19.bin
-wobkot/main.js
-wobkot/kernel.js
-wobkot/misc.js
-wobkot/userland.js
-wobkot/worker.js
-wobkot/ps4/afterglow.js
-wobkot/ps4/impl.js
 
 NETWORK:
 *
