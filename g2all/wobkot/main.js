@@ -27,21 +27,15 @@ const logger = {
   },
 };
 
-// The bar reflects the real callbacks from kernel_main(), not a timed animation.
+// Update the visible status message directly; no progress bar dependency.
 function setHostStatus(state, message) {
-  var bar = document.getElementById('msgs') || document.getElementById('msg');
-  if (!bar) return;
-  bar.className = state;
-  bar.setAttribute('data-status', state);
-  bar.setAttribute('aria-label', message);
-  bar.title = message;
   var statusText = document.getElementById('goldhen-status');
-  if (statusText) statusText.textContent = message;
-  if (!document.getElementById('goldhen-fill')) {
-    var fill = document.createElement('div');
-    fill.id = 'goldhen-fill';
-    bar.appendChild(fill);
-  }
+  if (!statusText) return;
+  statusText.textContent = message;
+  statusText.setAttribute('data-status', state);
+  statusText.setAttribute('aria-label', message);
+  statusText.title = message;
+  statusText.className = state;
 }
 
 function hostStart() {
