@@ -24,7 +24,7 @@
   var status = document.getElementById("msgs");
   var app = window.applicationCache;
   var ua = navigator.userAgent;
-  var match = ua.match(/PlayStation 4[ /]([\d.]+)/i);
+  var match = ua.match(/PlayStation 4[ /]([\\d.]+)/i);
   var isPS4 = !!match;
   var fw = isPS4 ? parseFloat(match[1]) : 0;
   var launched = false;
@@ -37,21 +37,25 @@
   function launchHost() {
     if (launched) return;
     launched = true;
+
     if (!isPS4) {
       show("CAPTAIN STORE HOST — PREVIEW MODE", "success");
       return;
     }
+
     if (fw === 14.04) {
       show("FIRMWARE 14.04 — USE THE 14.04 HOST PAGE", "warning");
       window.location.replace("1404hen/index.html");
       return;
     }
+
     if (!((fw === 5.05 || fw === 5.07) ||
           (fw >= 7.00 && fw <= 8.52) ||
           (fw >= 9.00 && fw <= 14.02))) {
       show("UNSUPPORTED FIRMWARE: " + match[1], "error");
       return;
     }
+
     show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
     var script = document.createElement("script");
     if (fw >= 7.00 && fw <= 8.52) {
@@ -63,62 +67,34 @@
       script.src = "wobkot/main.js";
     }
     script.onerror = function () {
-      show("HOST FILE ERROR — OFFLINE CACHE IS INCOMPLETE. CONNECT INTERNET AND REOPEN.", "error");
+      show("GOLDHEN ERROR: COULD NOT LOAD " + script.src, "error");
     };
     document.head.appendChild(script);
   }
 
-  if (!isPS4) {
-    launchHost();
-    return;
-  }
-  if (!app) {
-    show("OFFLINE CACHE IS NOT AVAILABLE IN THIS BROWSER.", "error");
-    return;
-  }
+  // Start the host immediately. AppCache must never block online exploit startup.
+  launchHost();
 
-  app.addEventListener("checking", function () {
-    show("CHECKING CAPTAIN STORE OFFLINE FILES...", "loading");
-  });
-  app.addEventListener("downloading", function () {
-    show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
-  });
-  app.addEventListener("progress", function (e) {
-    if (e.lengthComputable && e.total > 0) {
-      show("INSTALLING OFFLINE CACHE: " + Math.round(e.loaded / e.total * 100) + "%", "loading");
-    } else {
-      show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
-    }
-  });
-  app.addEventListener("cached", launchHost);
-  app.addEventListener("noupdate", launchHost);
-  app.addEventListener("updateready", function () {
-    try { app.swapCache(); } catch (e) {}
-    launchHost();
-  });
-  app.addEventListener("obsolete", function () {
-    show("OFFLINE CACHE WAS REMOVED — CONNECT INTERNET AND REOPEN.", "error");
-  });
-  app.addEventListener("error", function () {
-    // A cache-manifest error must not block the online host.
-    // Try the local/online exploit files; their own status handlers update #msgs.
-    show("CACHE ERROR — TRYING TO START CAPTAIN STORE HOST...", "warning");
-    launchHost();
-  });
-
-  if (app.status === 1) {
-    launchHost();
-  } else if (app.status === 4) {
-    try { app.swapCache(); } catch (e) {}
-    launchHost();
-  } else if (app.status === 2 || app.status === 3) {
-    show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
-  } else {
-    show("FIRST-TIME SETUP: INSTALLING OFFLINE FILES...", "loading");
-    try { app.update(); } catch (e) {
-      show("CACHE UPDATE ERROR — TRYING TO START HOST...", "warning");
-      launchHost();
-    }
+  // Update/install the offline cache in the background without replacing
+  // the live GoldHEN status message.
+  if (app) {
+    app.addEventListener("checking", function () {
+      if (!launched) show("CHECKING CAPTAIN STORE OFFLINE FILES...", "loading");
+    });
+    app.addEventListener("downloading", function () {
+      if (!launched) show("DOWNLOADING OFFLINE FILES...", "loading");
+    });
+    app.addEventListener("progress", function (e) {
+      if (!launched && e.lengthComputable && e.total > 0) {
+        show("INSTALLING OFFLINE CACHE: " + Math.round(e.loaded / e.total * 100) + "%", "loading");
+      }
+    });
+    app.addEventListener("error", function () {
+      if (!launched) show("OFFLINE CACHE UPDATE FAILED — ONLINE HOST WILL STILL START.", "warning");
+    });
+    try {
+      if (app.status === 0 || app.status === 4) app.update();
+    } catch (e) {}
   }
 })();
 </script>
