@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Captain Store PS4 9.00-14.02 offline cache - revision 3
+# Captain Store mirror of GamerHack Wobkot host - revision 5
 CACHE:
 index.html
 cachewobkot.html
@@ -14,3 +14,6 @@ wobkot/userland.js
 wobkot/worker.js
 wobkot/ps4/afterglow.js
 wobkot/ps4/impl.js
+
+NETWORK:
+*
