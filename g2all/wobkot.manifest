@@ -1,18 +1,18 @@
 CACHE MANIFEST
-# Captain Store host cache refresh 2026-12-20 stage-status update
+# Captain Store offline cache paths corrected 2026-12-20
 CACHE:
 host.css
 ../captain-banner.jpg
 ../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-wobkot\kernel.js
-wobkot\main.js
-wobkot\misc.js
-wobkot\userland.js
-wobkot\worker.js
-wobkot\ps4\afterglow.js
-wobkot\ps4\impl.js
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
 
 # Offline preload: Captain Store PS4 FW 14.04 host
 1404hen/index.html
