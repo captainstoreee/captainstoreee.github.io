@@ -34,6 +34,11 @@ const logger = {
   },
 };
 
+function hostStatus(message) {
+  var m = document.getElementById("msgs") || document.getElementById("msg");
+  if (m) { m.textContent = "GOLDHEN STATUS: " + message; m.style.color = ""; }
+}
+
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) m.innerHTML = "GOLDHEN STATUS: LOADED — GoldHEN v2.4b18.14";
@@ -90,6 +95,7 @@ async function load_file(src) {
 
 async function main() {
   try {
+    hostStatus("PREPARING — Initializing PS4 host");
     await new Promise(function (r) { setTimeout(r, 100); });
     await load_script('wobkot/misc.js');
 
@@ -106,9 +112,11 @@ async function main() {
         throw new Error('Unsupported console ' + version.console);
     }
 
+    hostStatus("USERLAND — Preparing exploit");
     await load_script('wobkot/userland.js');
     await userland_main();
 
+    hostStatus("KERNEL — Running kernel exploit");
     await load_script('wobkot/kernel.js');
     await kernel_main();
   } catch (e) {
