@@ -41,7 +41,7 @@ function hostStatus(message) {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.textContent = "GOLDHEN STATUS: LOADED — GoldHEN v2.4b18.14"; m.setAttribute("data-state", "success"); }
+  if (m) { m.textContent = "GOLDHEN STATUS: LOADED — GoldHEN v2.4b19"; m.setAttribute("data-state", "success"); }
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
