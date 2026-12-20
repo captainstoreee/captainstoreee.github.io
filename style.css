@@ -9,7 +9,15 @@ body.ps4-host-body:before{content:"";position:fixed;inset:0;pointer-events:none;
 .brand-mark span{color:var(--blue)}
 .host-title{margin-top:6px;font-size:clamp(12px,1.5vw,18px);letter-spacing:clamp(1px,.25vw,3px);color:var(--ice)}
 .goldhen-status{margin-top:7px;font-size:clamp(12px,1.5vw,17px);font-weight:800;color:var(--blue);text-shadow:0 0 14px rgba(0,145,255,.4)}
-.banner-stage{width:100%;flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.banner-stage{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+
+.banner-stage #msgs{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,1000px);min-height:52px;margin:0 auto;padding:12px 18px;border:1px solid var(--blue);border-radius:11px;background:rgba(2,19,39,.88);backdrop-filter:blur(7px);color:var(--ice)!important;font-size:clamp(14px,1.8vw,20px);font-weight:900;line-height:1.45;text-align:center;text-shadow:0 0 12px rgba(22,143,255,.35);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.banner-stage #msgs:before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--blue)}
+.banner-stage #msgs[data-state="loading"]:before{animation:captain-pulse 1s ease-in-out infinite}
+.banner-stage #msgs[data-state="success"]{color:#45f28a!important;border-color:#20d66b;background:rgba(3,40,23,.9)}
+.banner-stage #msgs[data-state="success"]:before{background:#45f28a;box-shadow:0 0 12px #20d66b}
+.banner-stage #msgs[data-state="error"]{color:#ff7777!important;border-color:#e34242}
+.banner-stage #msgs[data-state="warning"]{color:#ffd166!important;border-color:#d69c27}
 .banner-card{width:100%;max-width:1500px;padding:clamp(8px,1.2vw,16px);background:transparent;border:0;border-radius:0;box-shadow:none}
 .captain-banner-img{display:none}
 .store-info-grid{margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1vw,14px)}
