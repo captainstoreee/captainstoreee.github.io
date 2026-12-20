@@ -24,7 +24,7 @@
   var status = document.getElementById("msgs");
   var app = window.applicationCache;
   var ua = navigator.userAgent;
-  var match = ua.match(/PlayStation 4[ /]([\\d.]+)/i);
+  var match = ua.match(/PlayStation 4[ /]([\d.]+)/i);
   var isPS4 = !!match;
   var fw = isPS4 ? parseFloat(match[1]) : 0;
   var launched = false;
