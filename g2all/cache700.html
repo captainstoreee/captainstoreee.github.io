@@ -1,23 +1,48 @@
 <!DOCTYPE html>
-<html manifest="700.manifest">
+<html lang="en" manifest="700.manifest">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030914">
+<title>Captain Store | Gold Host Offline Cache</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020711;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center}
+.panel{width:min(900px,100%);padding:32px 24px;background:#071426;border:2px solid #168fff;border-radius:18px;box-shadow:0 0 32px #168fff33}
+.brand{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:3px;margin:0 0 12px}.brand span{color:#168fff}
+h1{font-size:clamp(20px,3vw,30px);margin:12px 0}
+#msgs{font-size:clamp(19px,3vw,28px);font-weight:800;color:#72c7ff;margin:24px 0}
+.track{height:18px;background:#14263c;border-radius:20px;overflow:hidden;margin:18px 0}
+#bar{height:100%;width:0;background:#168fff;transition:width .2s}
+.note{color:#c7d8e9;line-height:1.6}
+a{display:inline-block;margin-top:18px;padding:14px 26px;background:#168fff;color:#fff;text-decoration:none;font-weight:900;border-radius:10px}
+</style>
 </head>
 <body>
+<main class="panel">
+<p class="brand">CAPTAIN <span>STORE</span></p>
+<h1>GOLD HOST — FIRMWARE 7.00–8.52</h1>
+<p id="msgs">Preparing offline files...</p>
+<div class="track"><div id="bar"></div></div>
+<p class="note">Keep the internet connected until the cache installation finishes. Then close and reopen the PS4 browser to use Captain Store offline.</p>
+<a href="index.html">OPEN CAPTAIN STORE HOST</a>
+</main>
 <script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
-window.applicationCache.addEventListener("progress",DLProgress,false);
-window.applicationCache.oncached=function(e){DisplayCacheProgress();};
-window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+(function(){
+ var msg=document.getElementById("msgs"),bar=document.getElementById("bar"),app=window.applicationCache;
+ function done(t){msg.textContent=t;bar.style.width="100%";}
+ if(!app){msg.textContent="Application Cache is not available in this browser.";return;}
+ app.addEventListener("checking",function(){msg.textContent="Checking offline files...";});
+ app.addEventListener("downloading",function(){msg.textContent="Downloading offline files...";});
+ app.addEventListener("progress",function(e){
+   if(e.lengthComputable&&e.total>0){var p=Math.max(0,Math.min(100,Math.round(e.loaded/e.total*100)));bar.style.width=p+"%";msg.textContent="Installing offline cache: "+p+"%";}
+   else msg.textContent="Downloading offline files...";
+ });
+ app.addEventListener("cached",function(){done("OFFLINE CACHE INSTALLED SUCCESSFULLY");});
+ app.addEventListener("updateready",function(){try{app.swapCache();}catch(e){}done("OFFLINE CACHE UPDATED SUCCESSFULLY");});
+ app.addEventListener("noupdate",function(){done("OFFLINE CACHE IS ALREADY INSTALLED");});
+ app.addEventListener("error",function(){msg.textContent="CACHE ERROR — CHECK INTERNET AND CLEAR BROWSER CACHE";});
+})();
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
 </body>
 </html>
