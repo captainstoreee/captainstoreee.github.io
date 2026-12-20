@@ -8,68 +8,6 @@
 <link rel="stylesheet" href="host.css">
 </head>
 <body class="ps4-host-body">
-<script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
-
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
-
-if (isPS4 && fwNum === 14.04) {
-    window.location.replace("1404hen/index.html");
-} else if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Captain Store Host: firmware support includes 5.05, 5.07, 7.00–14.02 and 14.04.";
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else if (fwNum == 14.04) {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.textContent = "Firmware 14.04 detected — AFUnix integration is pending. GoldHEN is not launched on 14.04 by this host yet.";
-            });
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: #62bdff;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum == 14.04) {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.textContent = "Firmware 14.04 detected — AFUnix integration is pending. GoldHEN is not launched on 14.04 by this host yet.";
-            });
-        }
-    }
-}
-</script>
 <main class="host-shell">
   <header class="host-header">
     <div class="brand-mark">CAPTAIN <span>STORE</span></div>
@@ -78,24 +16,111 @@ if (isPS4 && fwNum === 14.04) {
     <div class="banner-card">
       <img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store">
     </div>
-    <p id="msgs" class="goldhen-status">GOLDHEN STATUS: LOADING... Please Wait</p>
+    <p id="msgs" class="goldhen-status" data-state="loading">CAPTAIN STORE: CHECKING OFFLINE FILES...</p>
   </section>
-  <script>
-  (() => {
-    const status = document.getElementById("msgs");
-    if (!status) return;
-    const refreshStatus = () => {
-      const message = status.textContent.toLowerCase();
-      let state = "loading";
-      if (message.includes("loaded") || message.includes("already loaded")) state = "success";
-      else if (message.includes("failed") || message.includes("not found") || message.includes("unsupported")) state = "error";
-      else if (message.includes("pending") || message.includes("not launched")) state = "warning";
-      status.dataset.state = state;
-    };
-    refreshStatus();
-    new MutationObserver(refreshStatus).observe(status, { childList: true, subtree: true, characterData: true });
-  })();
-  </script>
 </main>
+<script>
+(function () {
+  var status = document.getElementById("msgs");
+  var app = window.applicationCache;
+  var ua = navigator.userAgent;
+  var match = ua.match(/PlayStation 4[ /]([\\d.]+)/i);
+  var isPS4 = !!match;
+  var fw = isPS4 ? parseFloat(match[1]) : 0;
+  var launched = false;
+
+  function show(message, state) {
+    status.textContent = message;
+    status.setAttribute("data-state", state || "loading");
+  }
+
+  function launchHost() {
+    if (launched) return;
+    launched = true;
+    if (!isPS4) {
+      show("CAPTAIN STORE HOST — PREVIEW MODE", "success");
+      return;
+    }
+    if (fw === 14.04) {
+      show("FIRMWARE 14.04 — USE THE 14.04 HOST PAGE", "warning");
+      window.location.replace("1404hen/index.html");
+      return;
+    }
+    if (!((fw === 5.05 || fw === 5.07) ||
+          (fw >= 7.00 && fw <= 8.52) ||
+          (fw >= 9.00 && fw <= 14.02))) {
+      show("UNSUPPORTED FIRMWARE: " + match[1], "error");
+      return;
+    }
+    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
+    var script = document.createElement("script");
+    if (fw >= 7.00 && fw <= 8.52) {
+      script.type = "module";
+      script.src = "700/alert.js";
+    } else if (fw === 5.05 || fw === 5.07) {
+      script.src = "505/exploit.js";
+    } else {
+      script.src = "wobkot/main.js";
+    }
+    script.onerror = function () {
+      show("HOST FILE ERROR — OFFLINE CACHE IS INCOMPLETE. CONNECT INTERNET AND REOPEN.", "error");
+    };
+    document.head.appendChild(script);
+  }
+
+  if (!isPS4) {
+    launchHost();
+    return;
+  }
+  if (!app) {
+    show("OFFLINE CACHE IS NOT AVAILABLE IN THIS BROWSER.", "error");
+    return;
+  }
+
+  app.addEventListener("checking", function () {
+    show("CHECKING CAPTAIN STORE OFFLINE FILES...", "loading");
+  });
+  app.addEventListener("downloading", function () {
+    show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
+  });
+  app.addEventListener("progress", function (e) {
+    if (e.lengthComputable && e.total > 0) {
+      show("INSTALLING OFFLINE CACHE: " + Math.round(e.loaded / e.total * 100) + "%", "loading");
+    } else {
+      show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
+    }
+  });
+  app.addEventListener("cached", launchHost);
+  app.addEventListener("noupdate", launchHost);
+  app.addEventListener("updateready", function () {
+    try { app.swapCache(); } catch (e) {}
+    launchHost();
+  });
+  app.addEventListener("obsolete", function () {
+    show("OFFLINE CACHE WAS REMOVED — CONNECT INTERNET AND REOPEN.", "error");
+  });
+  app.addEventListener("error", function () {
+    if (app.status === 1 || app.status === 4) {
+      launchHost();
+    } else {
+      show("OFFLINE CACHE INSTALL FAILED — CHECK INTERNET AND REOPEN THIS PAGE.", "error");
+    }
+  });
+
+  if (app.status === 1) {
+    launchHost();
+  } else if (app.status === 4) {
+    try { app.swapCache(); } catch (e) {}
+    launchHost();
+  } else if (app.status === 2 || app.status === 3) {
+    show("DOWNLOADING OFFLINE FILES — KEEP INTERNET CONNECTED...", "loading");
+  } else {
+    show("FIRST-TIME SETUP: INSTALLING OFFLINE FILES...", "loading");
+    try { app.update(); } catch (e) {
+      show("CACHE UPDATE ERROR — CONNECT INTERNET AND REOPEN.", "error");
+    }
+  }
+})();
+</script>
 </body>
 </html>
