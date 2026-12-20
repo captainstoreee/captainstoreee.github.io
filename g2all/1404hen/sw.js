@@ -13,12 +13,13 @@
  */
 "use strict";
 
-var VERSION = "fw1404-captain-auto-20261219c"; // @bump-version
+var VERSION = "fw1404-captain-auto-20261220a"; // @bump-version
 var CACHE = VERSION;
 
 var ASSETS = [
   "./",
   "./index.html",
+  "../../captain-banner.jpg",
   "./h.html",
   "./host.js",
   "./chain_afunix.js",
