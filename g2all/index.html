@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" manifest="wobkot.manifest">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,51 +12,60 @@
 <header class="host-header"><div class="brand-mark">CAPTAIN <span>STORE</span></div></header>
 <section class="banner-stage" aria-label="Captain Store background">
 <div class="banner-card"><img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store"></div>
-<p id="msgs" class="goldhen-status" data-state="loading">Loading GoldHEN v2.4b19... Please Wait</p>
+<div class="goldhen-status" data-state="loading"><span class="gold-host-label">CAPTAIN STORE</span><span id="msgs" class="goldhen-message">Loading GoldHEN v2.4b19... Please Wait</span></div>
 </section>
 </main>
 
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 function onScriptError() {
   var el = document.getElementById("msgs");
-  if (el) { el.textContent = "Content not Found! - Check Offline Cache ..."; el.setAttribute("data-state","error"); }
+  if (el) { el.textContent = "Content not Found! - Check Offline Cache ..."; var bar=document.querySelector(".goldhen-status"); if(bar)bar.setAttribute("data-state","error"); }
 }
 function setStatusState() {
   var el = document.getElementById("msgs");
   if (!el) return;
   var t = (el.textContent || "").toLowerCase();
-  if (t.indexOf("loaded") >= 0 || t.indexOf("already loaded") >= 0 || t.indexOf("success") >= 0) el.setAttribute("data-state","success");
-  else if (t.indexOf("failed") >= 0 || t.indexOf("error") >= 0 || t.indexOf("not found") >= 0 || t.indexOf("unsupported") >= 0) el.setAttribute("data-state","error");
-  else el.setAttribute("data-state","loading");
+  var bar = document.querySelector(".goldhen-status");
+  if (!bar) return;
+  if (t.indexOf("loaded") >= 0 || t.indexOf("already loaded") >= 0 || t.indexOf("success") >= 0) bar.setAttribute("data-state","success");
+  else if (t.indexOf("failed") >= 0 || t.indexOf("error") >= 0 || t.indexOf("not found") >= 0 || t.indexOf("unsupported") >= 0) bar.setAttribute("data-state","error");
+  else bar.setAttribute("data-state","loading");
 }
 var statusEl = document.getElementById("msgs");
 if (statusEl && window.MutationObserver) new MutationObserver(setStatusState).observe(statusEl,{childList:true,subtree:true,characterData:true});
 if (!isPS4) {
-  document.addEventListener("DOMContentLoaded", function(){ var e=document.getElementById("msgs"); if(e)e.textContent="PS4 HOST — FIRMWARE "+fwVersion; });
+  document.addEventListener("DOMContentLoaded", function(){
+    var e=document.getElementById("msgs");
+    if(e)e.textContent="OPEN THIS HOST ON A PS4 CONSOLE";
+  });
+} else if (fwNum === 14.04) {
+  window.location.replace("1404hen/index.html");
+} else if (!window.applicationCache) {
+  var e=document.getElementById("msgs");
+  if(e){e.textContent="Offline cache is not supported by this browser";var b=document.querySelector(".goldhen-status");if(b)b.setAttribute("data-state","error");}
+} else if (window.applicationCache.status === 0) {
+  if (fwNum === 5.05 || fwNum === 5.07) window.location.replace("cache505.html");
+  else if (fwNum >= 7.00 && fwNum <= 8.52) window.location.replace("cache700.html");
+  else if (fwNum >= 9.00 && fwNum <= 14.02) window.location.replace("cachewobkot.html");
+  else {
+    var e=document.getElementById("msgs");
+    if(e){e.textContent="Unsupported Firmware: "+fwVersion;var b=document.querySelector(".goldhen-status");if(b)b.setAttribute("data-state","error");}
+  }
 } else {
-  if (window.applicationCache.status == "0") {
-    if (fwNum == 5.05 || fwNum == 5.07) window.location.replace("cache505.html");
-    else if (fwNum >= 7.00 && fwNum <= 8.52) window.location.replace("cache700.html");
-    else if (fwNum >= 9.00 && fwNum <= 14.02) window.location.replace("cachewobkot.html");
-    else if (fwNum == 14.04) window.location.replace("1404hen/index.html");
-    else { document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("msgs");if(e){e.textContent="Unsupported Firmware: "+fwVersion;e.setAttribute("data-state","error");}}); }
+  if (fwNum === 5.05 || fwNum === 5.07) {
+    var script=document.createElement("script");script.src="505/exploit.js";script.onerror=onScriptError;document.head.appendChild(script);
+  } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+    var script=document.createElement("script");script.type="module";script.src="700/alert.js";script.onerror=onScriptError;document.head.appendChild(script);
+  } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+    var script=document.createElement("script");script.src="wobkot/main.js";script.onerror=onScriptError;document.head.appendChild(script);
   } else {
-    if (fwNum == 5.05 || fwNum == 5.07) {
-      var script=document.createElement("script"); script.src="505/exploit.js"; script.onerror=onScriptError; document.head.appendChild(script);
-    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-      var script=document.createElement("script"); script.type="module"; script.src="700/alert.js"; script.onerror=onScriptError; document.head.appendChild(script);
-    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-      var script=document.createElement("script"); script.src="wobkot/main.js"; script.onerror=onScriptError; document.head.appendChild(script);
-    } else if (fwNum == 14.04) {
-      window.location.replace("1404hen/index.html");
-    } else {
-      var e=document.getElementById("msgs"); if(e){e.textContent="Unsupported Firmware: "+fwVersion;e.setAttribute("data-state","error");}
-    }
+    var e=document.getElementById("msgs");
+    if(e){e.textContent="Unsupported Firmware: "+fwVersion;var b=document.querySelector(".goldhen-status");if(b)b.setAttribute("data-state","error");}
   }
 }
 </script>
