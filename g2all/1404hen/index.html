@@ -5,41 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Captain Store | PS4 GoldHEN 14.04</title>
 <style>
+
   *{-webkit-box-sizing:border-box;box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#050914;color:#ffffff;
-    font:18px/1.55 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;min-height:100%;background:#030712;color:#fff;font:16px/1.45 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  body{background:radial-gradient(ellipse at 50% 35%,#10254b 0%,#071326 48%,#02050c 100%);overflow-x:hidden}
   #state,#out{display:none!important}
-  main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
-    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
-  h1{margin:0;font-size:34px;letter-spacing:2px;font-weight:bold;color:#ffffff}
-  #cs-sub{margin:5px 0 0;color:#58a6ff;font:12px/1.4 Consolas,monospace;letter-spacing:2px;text-align:center}
-  #gobtn{margin-top:30px;width:70vw;max-width:420px;padding:28px 12px;
-    border:1px solid #2563eb;border-radius:14px;background:#0a1930;
-    color:#58a6ff;font-size:42px;font-weight:bold;letter-spacing:3px}
-  #gobtn:focus{outline:3px solid #58a6ff}
-  #gobtn[disabled]{color:#9aa6b2;border-color:#29466e}
-  #gobtn.done{color:#8fc8ff;border-color:#2b70d8}
-  #gobtn.bad{color:#ff756d;border-color:#7a3834}
-  #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#172b49;
-    border-radius:3px;overflow:hidden}
-  #fill{height:100%;width:0;background:#58a6ff;-webkit-transition:width .3s;transition:width .3s}
-  #fill.done{background:#8fc8ff} #fill.bad{background:#ff756d}
-  #gostat{margin-top:14px;min-height:22px;color:#9fb2cc;
-    font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
-  #gostat.ok{color:#8fc8ff} #gostat.bad{color:#ff756d}
-  #diag{display:none;width:70vw;max-width:420px;max-height:32vh;overflow:auto;
-    margin-top:14px;padding:10px 12px;border:1px solid #29466e;border-radius:8px;
-    background:#0b1424;color:#dbeafe;font:11px/1.45 Consolas,monospace;
-    text-align:left;white-space:pre-wrap;word-break:break-all;
-    -webkit-user-select:text;user-select:text;direction:ltr}
-  #buildmsg{margin-top:12px;min-height:16px;color:#7b94b8;
-    font:11px/1.5 Consolas,monospace;text-align:center;direction:ltr}
-  #updbtn{display:block;margin:8px auto 0;padding:8px 16px;border:1px solid #29466e;
-    border-radius:8px;background:#0a1930;color:#b8d8ff;
-    font:12px/1.2 Consolas,monospace;letter-spacing:1px}
+  main{min-height:100vh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:22px 4vw 30px}
+  h1{margin:0 0 5px;font-size:clamp(28px,4vw,54px);line-height:1.05;letter-spacing:3px;font-weight:900;color:#fff;text-align:center;text-shadow:0 0 22px rgba(35,126,255,.32)}
+  h1 span{color:#48a0ff}
+  #cs-sub{margin:0 0 20px;color:#8fc6ff;font:700 12px/1.5 Arial,sans-serif;letter-spacing:3px;text-align:center}
+  #cs-banner{display:block;width:min(100%,1250px);height:clamp(170px,31vh,340px);object-fit:cover;object-position:center;border:1px solid rgba(81,157,255,.5);border-radius:18px;box-shadow:0 14px 50px rgba(0,0,0,.48),0 0 28px rgba(30,110,255,.18);margin:0 auto 18px}
+  #gobtn{margin:0 auto;width:min(70vw,440px);padding:15px 12px;border:1px solid #348cff;border-radius:999px;background:linear-gradient(90deg,#1262d9,#2495ff);color:#fff;font-size:25px;font-weight:900;letter-spacing:3px;box-shadow:0 8px 25px rgba(0,91,255,.25)}
+  #gobtn:focus{outline:3px solid #fff;outline-offset:3px}
+  #gobtn[disabled]{color:#d7e9ff;border-color:#315b8d;background:#102746;box-shadow:none}
+  #gobtn.done{color:#fff;border-color:#56b5ff;background:#087bdb}
+  #gobtn.bad{color:#fff;border-color:#ff756d;background:#742b35}
+  #rail{width:min(70vw,440px);height:6px;margin:14px auto 0;background:#142944;border-radius:8px;overflow:hidden}
+  #fill{height:100%;width:0;background:#51aaff;-webkit-transition:width .3s;transition:width .3s}
+  #fill.done{background:#53e6a2} #fill.bad{background:#ff756d}
+  #gostat{margin:12px auto 0;min-height:24px;width:min(100%,850px);padding:9px 18px;border:1px solid rgba(72,160,255,.48);border-radius:999px;background:rgba(5,22,45,.88);color:#a9d2ff;font:700 14px/1.4 Arial,sans-serif;direction:ltr;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.25)}
+  #gostat.ok{color:#65f0b0;border-color:rgba(65,230,160,.5)} #gostat.bad{color:#ff8e8e;border-color:rgba(255,100,100,.5)}
+  #diag{display:none;width:min(100%,850px);max-height:24vh;overflow:auto;margin-top:12px;padding:10px 12px;border:1px solid #29466e;border-radius:8px;background:#0b1424;color:#dbeafe;font:11px/1.45 Consolas,monospace;text-align:left;white-space:pre-wrap;word-break:break-all;-webkit-user-select:text;user-select:text;direction:ltr}
+  #buildmsg{margin-top:12px;min-height:16px;color:#7895ba;font:11px/1.5 Consolas,monospace;text-align:center;direction:ltr}
+  #updbtn{display:block;margin:10px auto 0;padding:8px 16px;border:1px solid #29466e;border-radius:999px;background:#081a31;color:#a9d2ff;font:11px/1.2 Arial,sans-serif;letter-spacing:1px}
   #updbtn:focus{outline:2px solid #58a6ff}
+  @media(max-width:700px){main{padding:18px 4vw 24px}#cs-banner{height:25vh;border-radius:12px}#gobtn{font-size:21px;padding:14px 10px}#gostat{border-radius:14px}}
+
 </style>
 </head>
 <body>
@@ -47,7 +38,8 @@
 <div id="state"></div><div id="out"></div>
 <main>
   <h1>CAPTAIN <span style="color:#58a6ff">STORE</span></h1>
-  <div id="cs-sub">AUTOMATIC GOLDHEN HOST • FIRMWARE 14.04</div>
+  <div id="cs-sub">PLAYSTATION 4 • FIRMWARE 14.04</div>
+  <img id="cs-banner" src="../../captain-banner.jpg" alt="Captain Store gaming banner">
   <button id="gobtn" disabled>WAIT</button>
   <div id="rail"><div id="fill"></div></div>
   <div id="gostat"></div>
@@ -148,7 +140,7 @@
             clearInterval(poll);
             f.className="done";f.style.width="100%";
             b.className="done";b.textContent="DONE";
-            s.className="ok";s.textContent="";
+            s.className="ok";s.textContent="GOLDHEN STATUS: LOADED";
             hideDiag();
           }else if(k.state==="failed"){
             clearInterval(poll);
