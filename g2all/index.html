@@ -14,13 +14,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
+<div id="goldhen-status" role="status" aria-live="polite">Loading GoldHEN v2.4b19... Please Wait</div>
 <div id="msgs" class="loading" aria-label="GoldHEN status"><div id="goldhen-fill"></div></div>
 <script>
 (function () {
     var msgs = document.getElementById("msgs");
+    var statusText = document.getElementById("goldhen-status");
     function show(text, color) {
         msgs.title = text;
-        if (color) msgs.style.color = color;
+        if (statusText) statusText.textContent = text;
+        if (color && statusText) statusText.style.color = color;
     }
 
     var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
