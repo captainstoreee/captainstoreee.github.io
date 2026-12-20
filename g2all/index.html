@@ -73,23 +73,13 @@ if (isPS4 && fwNum === 14.04) {
 <main class="host-shell">
   <header class="host-header">
     <div class="brand-mark">CAPTAIN <span>STORE</span></div>
-    <h1 class="host-title">PLAYSTATION EXPLOIT HOST</h1>
-    <p class="goldhen-status">GOLDHEN HOST • AUTO FIRMWARE DETECTION</p>
   </header>
-  <section class="banner-stage">
+  <section class="banner-stage" aria-label="Captain Store background">
     <div class="banner-card">
       <img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store gaming banner">
-      <div class="store-info-grid">
-        <div class="info-box"><span class="info-label">STORE</span><div class="info-value">CAPTAIN STORE</div></div>
-        <div class="info-box"><span class="info-label">LOCATION</span><div class="info-value branch-line">Mall El Serag, Cairo<br>Diamond Mall, El Shorouk</div></div>
-        <div class="info-box"><span class="info-label">CONTACT</span><div class="info-value">01000668128</div></div>
-      </div>
     </div>
   </section>
-  <section class="firmware-panel">
-    <p id="msgs" class="goldhen-status">Loading GoldHEN v2.4b18.14... Please Wait</p>
-    <p>Firmware is detected automatically. GoldHEN launches only on firmware versions with an integrated payload.</p>
-  </section>
+  <p id="msgs" hidden>Loading GoldHEN v2.4b18.14... Please Wait</p>
   <script>
   (() => {
     const status = document.getElementById("msgs");
@@ -107,11 +97,8 @@ if (isPS4 && fwNum === 14.04) {
   })();
   </script>
   <footer class="host-footer">
-    <p class="footer-note">Captain Store • Mall El Serag • Diamond Mall El Shorouk • 01000668128</p>
     <div class="ps4-bar"><span>PS4 GOLDHEN HOST</span><span>Automatic firmware detection</span></div>
   </footer>
 </main>
-<script>
-</script>
 </body>
 </html>
