@@ -8,8 +8,8 @@ html,body{width:100%;height:100%;margin:0;background:#020711;color:#fff;font-fam
 .banner-stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
 .banner-card{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .captain-banner-img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;border:0;border-radius:0}
-.goldhen-status{position:absolute;z-index:3;left:0;right:0;bottom:0;width:100%;min-height:42px;margin:0;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(2,12,28,.86);border-top:2px solid #168fff;color:#d9efff!important;font-size:clamp(13px,2vw,18px);font-weight:900;line-height:1.35;text-align:center;text-shadow:0 0 12px rgba(22,143,255,.35);backdrop-filter:blur(5px)}
-.goldhen-status:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#78caff;box-shadow:0 0 12px #168fff}
+.goldhen-status{position:absolute;z-index:3;left:0;right:0;bottom:0;width:100%;min-height:76px;margin:0;padding:20px 24px;display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(2,12,28,.94);border-top:4px solid #168fff;color:#d9efff!important;font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.35;text-align:center;text-shadow:0 0 14px rgba(22,143,255,.5);backdrop-filter:blur(7px)}
+.goldhen-status:before{content:"";width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:#78caff;box-shadow:0 0 12px #168fff}
 .goldhen-status[data-state="loading"]:before{animation:captain-pulse 1s ease-in-out infinite}
 .goldhen-status[data-state="success"]{color:#45f28a!important;border-color:#20d66b}
 .goldhen-status[data-state="success"]:before{background:#45f28a;box-shadow:0 0 12px #20d66b}
