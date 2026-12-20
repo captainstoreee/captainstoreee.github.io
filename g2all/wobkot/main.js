@@ -34,26 +34,20 @@ const logger = {
   },
 };
 
-function hostStatus(message) {
-  var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.textContent = "GOLDHEN STATUS: " + message; m.style.color = ""; m.setAttribute("data-state", "loading"); }
-}
-
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.textContent = "GOLDHEN STATUS: LOADED — GoldHEN v2.4b19"; m.setAttribute("data-state", "success"); }
+  if (m) m.innerHTML = "GoldHEN v2.4b19 Loaded ...";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.textContent = "GOLDHEN STATUS: FAILED — " + (window.__captainLastError || "Check the host log");
-    m.style.color = "";
-    m.setAttribute("data-state", "error");
+    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.textContent = "GOLDHEN STATUS: ALREADY LOADED — GoldHEN is active"; m.setAttribute("data-state", "success"); }
+  if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
 }
 
 window.onerror = function (message, source, line, column, error) {
@@ -61,7 +55,6 @@ window.onerror = function (message, source, line, column, error) {
   if (error && error.stack) msg += '\n' + error.stack;
   else msg += '\n@' + source + ':' + line + ':' + column;
   logger.error(msg);
-  window.__captainLastError = String(message);
   hostFail();
   return true;
 };
@@ -71,7 +64,6 @@ window.onunhandledrejection = function (event) {
   var msg = err && err.message ? err.message : String(err);
   if (err && err.stack) msg += '\n' + err.stack;
   logger.error(msg);
-  window.__captainLastError = msg;
   hostFail();
 };
 
@@ -98,7 +90,6 @@ async function load_file(src) {
 
 async function main() {
   try {
-    hostStatus("PREPARING — Initializing PS4 host");
     await new Promise(function (r) { setTimeout(r, 100); });
     await load_script('wobkot/misc.js');
 
@@ -115,11 +106,9 @@ async function main() {
         throw new Error('Unsupported console ' + version.console);
     }
 
-    hostStatus("USERLAND — Preparing exploit");
     await load_script('wobkot/userland.js');
     await userland_main();
 
-    hostStatus("KERNEL — Running kernel exploit");
     await load_script('wobkot/kernel.js');
     await kernel_main();
   } catch (e) {
