@@ -14,17 +14,18 @@
 <div id="msgs" class="loading" aria-label="GoldHEN status"><div id="goldhen-fill"></div></div>
 <script>
 (function () {
-    var msgs = document.getElementById("msgs");
     var statusText = document.getElementById("goldhen-status");
     function show(text, color) {
-        msgs.title = text;
-        if (statusText) statusText.textContent = text;
-        if (color && statusText) statusText.style.color = color;
+        if (statusText) {
+            statusText.textContent = text;
+            statusText.title = text;
+            if (color) statusText.style.color = color;
+        }
     }
 
     var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
     if (!match) {
-        show("Unsupported PlayStation firmware"); document.getElementById("msgs").className = "failed";
+        show("Unsupported PlayStation firmware");
         return;
     }
 
@@ -33,7 +34,7 @@
     var appCache = window.applicationCache;
 
     if (!appCache) {
-        show("Offline cache is not available"); document.getElementById("msgs").className = "failed";
+        show("Offline cache is not available");
         return;
     }
 
@@ -45,7 +46,7 @@
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             location.replace("cachewobkot.html");
         } else {
-            show("Firmware " + fwVersion + " is not supported"); document.getElementById("msgs").className = "failed";
+            show("Firmware " + fwVersion + " is not supported");
         }
         return;
     }
@@ -62,12 +63,12 @@
         return;
     }
 
-    show("Starting GoldHEN on firmware " + fwVersion + "..."); msgs.className = "loading";
+    show("Starting GoldHEN on firmware " + fwVersion + "...");
     var script = document.createElement("script");
     if (src === "700/alert.js") script.type = "module";
     script.src = src;
     script.onerror = function () {
-        show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow"); msgs.className = "failed";
+        show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow");
     };
     script.onload = function () {
         if (src !== "wobkot/main.js") {
