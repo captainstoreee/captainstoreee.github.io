@@ -1,15 +1,12 @@
-CACHE MANIFEST 
+CACHE MANIFEST
 
-CACHE: 
+CACHE:
 GoldHEN.svg
 style.css
 goldhen_2.4b19.bin
 index.html
-./
-505\exploit.js
-
-host.css
+505\\exploit.js
 ../captain-banner.jpg
 
-NETWORK: 
-* 
+NETWORK:
+*
