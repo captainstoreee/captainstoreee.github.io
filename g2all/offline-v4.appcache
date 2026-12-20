@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# Captain Store PS4 offline cache - revision 4
+CACHE:
+/g2all/
+/g2all/index.html
+/g2all/cachewobkot.html
+/g2all/host.css
+/captain-banner.jpg
+/g2all/goldhen_2.4b18.14.bin
+/g2all/wobkot/main.js
+/g2all/wobkot/kernel.js
+/g2all/wobkot/misc.js
+/g2all/wobkot/userland.js
+/g2all/wobkot/worker.js
+/g2all/wobkot/ps4/afterglow.js
+/g2all/wobkot/ps4/impl.js
