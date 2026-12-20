@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<h1 id="msgs">Checking GoldHEN...</h1>
+<div id="msgs" class="loading" aria-label="GoldHEN status"><div id="goldhen-fill"></div></div>
 <script>
 (function () {
     var msgs = document.getElementById("msgs");
@@ -17,7 +17,7 @@
 
     var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
     if (!match) {
-        show("Unsupported PlayStation firmware");
+        show("Unsupported PlayStation firmware"); document.getElementById("msgs").className = "failed";
         return;
     }
 
@@ -26,7 +26,7 @@
     var appCache = window.applicationCache;
 
     if (!appCache) {
-        show("Offline cache is not available");
+        show("Offline cache is not available"); document.getElementById("msgs").className = "failed";
         return;
     }
 
@@ -38,7 +38,7 @@
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             location.replace("cachewobkot.html");
         } else {
-            show("Firmware " + fwVersion + " is not supported");
+            show("Firmware " + fwVersion + " is not supported"); document.getElementById("msgs").className = "failed";
         }
         return;
     }
@@ -55,12 +55,12 @@
         return;
     }
 
-    show("Starting GoldHEN on firmware " + fwVersion + "...");
+    show("Starting GoldHEN on firmware " + fwVersion + "..."); msgs.className = "loading";
     var script = document.createElement("script");
     if (src === "700/alert.js") script.type = "module";
     script.src = src;
     script.onerror = function () {
-        show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow");
+        show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow"); msgs.className = "failed";
     };
     script.onload = function () {
         if (src !== "wobkot/main.js") {
