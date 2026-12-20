@@ -1,9 +1,7 @@
 CACHE MANIFEST
-# Captain Store banner cache refresh 2026-12-19
-# Firmware 14.04 route refresh 2026-12-19
-# Captain Store design refresh 2026-12-19
+# Captain Store full-screen host layout refresh 2026-12-20
 CACHE:
-../style.css
+host.css
 ../captain-banner.jpg
 ../waves.svg
 goldhen_2.4b18.14.bin
