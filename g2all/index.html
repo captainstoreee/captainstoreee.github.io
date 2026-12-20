@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" manifest="wobkot.manifest">
 <head>
-<title>Captain Store | PS4 GoldHEN Auto Host</title>
+<title>Captain Store | PS4 GoldHEN Host</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
-<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#030914">
+<link rel="stylesheet" href="host.css">
 </head>
 <body class="ps4-host-body">
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
@@ -76,10 +76,10 @@ if (isPS4 && fwNum === 14.04) {
   </header>
   <section class="banner-stage" aria-label="Captain Store background">
     <div class="banner-card">
-      <img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store gaming banner">
+      <img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store">
     </div>
+    <p id="msgs" class="goldhen-status">Loading GoldHEN... Please Wait</p>
   </section>
-  <p id="msgs" class="goldhen-status">Loading GoldHEN v2.4b18.14... Please Wait</p>
   <script>
   (() => {
     const status = document.getElementById("msgs");
@@ -96,9 +96,6 @@ if (isPS4 && fwNum === 14.04) {
     new MutationObserver(refreshStatus).observe(status, { childList: true, subtree: true, characterData: true });
   })();
   </script>
-  <footer class="host-footer">
-    <div class="ps4-bar"><span>PS4 GOLDHEN HOST</span><span>Automatic firmware detection</span></div>
-  </footer>
 </main>
 </body>
 </html>
