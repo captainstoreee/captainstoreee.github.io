@@ -1,59 +1,63 @@
 html {
-    background-color: #080809;
+    background: #080809;
     color: #ffffff;
     text-align: center;
     overflow: hidden;
 }
-
 body {
     position: relative;
     width: 100%;
     height: 100vh;
-    min-height: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #080809;
-    background-image:
-        linear-gradient(
-            90deg,
-            #080809 0%,
-            rgba(8, 8, 9, 0.85) 8%,
-            rgba(8, 8, 9, 0) 22%,
-            rgba(8, 8, 9, 0) 78%,
-            rgba(8, 8, 9, 0.85) 92%,
-            #080809 100%
-        ),
-        linear-gradient(
-            180deg,
-            rgba(155, 20, 45, 0.48) 0%,
-            rgba(130, 16, 37, 0.34) 3.4%,
-            rgba(95, 12, 28, 0.20) 6.8%,
-            rgba(58, 8, 17, 0.09) 10.1%,
-            rgba(26, 4, 10, 0.03) 12.8%,
-            rgba(8, 8, 9, 0) 15%
-        );
-    background-position: center top;
-    background-repeat: no-repeat;
-    transform: translateZ(0);
+    background: #080809 url("../captain-banner.jpg") center center / cover no-repeat;
     color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
-
-h1 {
-    position: relative;
-    z-index: 1;
-    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    letter-spacing: 0;
-    font-size: 25px;
-    color: white;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.48) 0%, transparent 23%, transparent 72%, rgba(0,0,0,.60) 100%);
+    pointer-events: none;
 }
-
-a {
-    text-decoration: none;
+.captain-brand {
+    position: absolute;
+    z-index: 2;
+    top: 22px;
+    left: 0;
+    width: 100%;
+    color: #fff;
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 14px #000, 0 0 16px rgba(0,140,255,.65);
 }
-
+#msgs {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    min-height: 72px;
+    margin: 0;
+    padding: 17px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 10, 24, .90);
+    border-top: 3px solid #168fff;
+    color: #fff;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(22,143,255,.55);
+}
+h1 { font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-weight: normal; }
+a { text-decoration: none; }
 hr {
     width: 92%;
     margin-left: auto;
@@ -62,36 +66,17 @@ hr {
     height: 1px;
     background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
 }
-
 #msgs::after {
     content: "";
     position: absolute;
-    top: 100%;
+    top: auto;
+    bottom: 100%;
     left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: 37px;
-    margin-left: -190px;
+    width: 180px;
+    height: 180px;
+    margin: 0 0 0 -90px;
     z-index: -1;
     pointer-events: none;
-    background:
-        url("GoldHEN.svg") center no-repeat,
-        radial-gradient(circle closest-side,
-            rgba(108, 23, 42, 1.000) 0%,
-            rgba(108, 23, 42, 0.968) 10%,
-            rgba(108, 23, 42, 0.876) 20%,
-            rgba(108, 23, 42, 0.739) 30%,
-            rgba(108, 23, 42, 0.578) 40%,
-            rgba(108, 23, 42, 0.414) 50%,
-            rgba(108, 23, 42, 0.265) 60%,
-            rgba(108, 23, 42, 0.146) 70%,
-            rgba(108, 23, 42, 0.062) 80%,
-            rgba(108, 23, 42, 0.015) 90%,
-            rgba(108, 23, 42, 0.000) 100%);
-}
-
-@media (orientation: portrait) {
-    body {
-        background-size: 100% 100%, 100% 780px;
-    }
+    background: url("GoldHEN.svg") center / contain no-repeat;
+    opacity: .9;
 }
