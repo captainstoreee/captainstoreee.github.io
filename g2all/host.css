@@ -16,3 +16,7 @@ html,body{width:100%;height:100%;margin:0;background:#020711;color:#fff;font-fam
 .goldhen-status[data-state="error"]{color:#ff8585!important;border-color:#e34242}
 .goldhen-status[data-state="warning"]{color:#ffd166!important;border-color:#d69c27}
 @keyframes captain-pulse{50%{opacity:.35;transform:scale(.72)}}
+
+.goldhen-status{flex-wrap:wrap;}
+.gold-host-label{display:inline-flex;align-items:center;color:#168fff;font-size:clamp(16px,2.3vw,22px);font-weight:1000;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 12px rgba(22,143,255,.5)}
+.goldhen-message{display:inline-block;margin:0;color:inherit;font:inherit;}
