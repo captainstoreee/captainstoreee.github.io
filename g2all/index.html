@@ -22,7 +22,7 @@
 <script>
 (function () {
   var ua = navigator.userAgent;
-  var match = ua.match(/PlayStation 4[ /]([\\d.]+)/i);
+  var match = ua.match(/PlayStation 4[ /]([\d.]+)/i);
   var isPS4 = match !== null;
   var fwVersion = isPS4 ? match[1] : "Unknown";
   var fw = isPS4 ? parseFloat(fwVersion) : 0;
