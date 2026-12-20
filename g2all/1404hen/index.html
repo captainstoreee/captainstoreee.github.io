@@ -80,6 +80,7 @@
   var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
       f=document.getElementById("fill"),d=document.getElementById("diag"),
       armed=false,pressed=false;
+  s.className=""; s.textContent="GOLDHEN STATUS: WAITING FOR AFUNIX...";
   function hideDiag(){ d.style.display="none"; d.textContent=""; }
   function showDiag(t){
     if(!t)return;
@@ -106,7 +107,7 @@
       if(j&&j.page_alive&&!armed&&!pressed){
         armed=true;clearInterval(arm);
         if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
-        b.disabled=false;b.textContent="RUN";s.textContent="Starting GoldHEN automatically...";
+        b.disabled=false;b.textContent="RUN";s.className="";s.textContent="GOLDHEN STATUS: STARTING...";
         try{b.focus();}catch(e){}
         /* Auto-run the local 14.04 stage sequence once the AFUnix REPL is ready. */
         setTimeout(function(){ if(!pressed && armed && b.onclick) b.onclick(); },250);
@@ -114,18 +115,18 @@
     });
     if(waited>240000&&!armed){
       clearInterval(arm);b.className="bad";s.className="bad";
-      s.textContent="primitive did not come up - cold boot and reload";
+      s.textContent="GOLDHEN STATUS: FAILED — EXPLOIT DID NOT START. COLD BOOT AND RELOAD.";
     }
   },1000);
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
     pressed=true;b.disabled=true;b.textContent="RUN";
-    s.className="";s.textContent="";hideDiag();
+    s.className="";s.textContent="GOLDHEN STATUS: LOADING...";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
         b.className="bad";s.className="bad";
-        s.textContent=(j&&j.why)||("http "+st);
+        s.textContent="GOLDHEN STATUS: FAILED — "+((j&&j.why)||("http "+st));
         return;
       }
       var poll=setInterval(function(){
@@ -135,7 +136,7 @@
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
             b.textContent="RUN "+(k.step||0)+"/"+tot;
-            s.textContent=k.phase||"";
+            s.textContent="GOLDHEN STATUS: LOADING — "+(k.phase||"");
           }else if(k.state==="done"){
             clearInterval(poll);
             f.className="done";f.style.width="100%";
@@ -145,7 +146,7 @@
           }else if(k.state==="failed"){
             clearInterval(poll);
             f.className="bad";b.className="bad";b.textContent="STOP";
-            s.className="bad";s.textContent=k.err||"stopped";
+            s.className="bad";s.textContent="GOLDHEN STATUS: FAILED — "+(k.err||"stopped");
             /* On failure show the console's own last answer and the log
                tail on the console's screen - no devtools on a PS4. */
             var last=(k.steps&&k.steps.length)?k.steps[k.steps.length-1]:null;
