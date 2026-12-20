@@ -38,7 +38,7 @@ body {
     z-index: 2147483646 !important;
     left: 3% !important;
     right: 3% !important;
-    bottom: 42px !important;
+    bottom: 24px !important;
     display: block !important;
     color: #fff !important;
     font-family: Arial, Helvetica, sans-serif !important;
@@ -49,3 +49,5 @@ body {
     text-shadow: 0 2px 5px #000, 0 0 12px #000 !important;
     pointer-events: none !important;
 }
+
+#msgs { display: none !important; }
