@@ -155,6 +155,7 @@ async function post_jailbreak() {
 }
 
 async function load_bin() {
+  if (typeof hostStatus === "function") hostStatus("GOLDHEN LOADING — Reading payload");
   const bin_u8 = await load_file('goldhen_2.4b18.14.bin');
 
   const size = bin_u8.length.alignUp(PAGE_SIZE);
@@ -169,6 +170,7 @@ async function load_bin() {
 
   mem.copy(entry_addr, bin_u8.buffer.data(), bin_u8.length);
 
+  if (typeof hostStatus === "function") hostStatus("GOLDHEN STARTING — Launching payload");
   const pthread_addr_addr = mem.alloc(8);
 
   if (fn.pthread_create.invoke(pthread_addr_addr, 0, entry_addr, 0)) {
