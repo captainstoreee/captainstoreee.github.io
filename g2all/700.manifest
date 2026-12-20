@@ -1,9 +1,9 @@
 CACHE MANIFEST 
 
 CACHE: 
-../style.css
-../waves.svg
-goldhen_2.4b18.14.bin
+GoldHEN.svg
+style.css
+goldhen_2.4b19.bin
 index.html
 700\alert.js
 700\config.js
@@ -32,6 +32,9 @@ index.html
 700\rop\750.js
 700\rop\800.js
 700\rop\850.js
+
+host.css
+../captain-banner.jpg
 
 NETWORK: 
 * 
