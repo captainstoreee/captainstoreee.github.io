@@ -5,7 +5,6 @@ const logger = {
 
   init() {
     this.console = document.getElementById('console');
-    // Hide console completely. Enable with ?log=1
     if (!SHOW_LOG) {
       try {
         if (this.console) {
@@ -18,15 +17,9 @@ const logger = {
       } catch (e) {}
     }
   },
-  info(msg) {
-    this.log('[+]', String(msg));
-  },
-  error(msg) {
-    this.log('[-]', String(msg));
-  },
-  debug(msg) {
-    if (this.verbose) this.log('[*]', String(msg));
-  },
+  info(msg) { this.log('[+]', String(msg)); },
+  error(msg) { this.log('[-]', String(msg)); },
+  debug(msg) { if (this.verbose) this.log('[*]', String(msg)); },
   log(prefix, msg) {
     if (!SHOW_LOG || !this.console) return;
     this.console.append(prefix + ' ' + String(msg).replace(/\n/g, '\n' + prefix + ' ') + '\n');
@@ -34,20 +27,32 @@ const logger = {
   },
 };
 
-function hostOk() {
-  var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.className = "loaded"; m.innerHTML = '<div id="goldhen-fill"></div>'; }
-}
-function hostFail() {
-  var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) {
-    m.className = "failed";
-    m.innerHTML = '<div id="goldhen-fill"></div>';
+// The bar reflects the real callbacks from kernel_main(), not a timed animation.
+function setHostStatus(state, message) {
+  var bar = document.getElementById('msgs') || document.getElementById('msg');
+  if (!bar) return;
+  bar.className = state;
+  bar.setAttribute('data-status', state);
+  bar.setAttribute('aria-label', message);
+  bar.title = message;
+  if (!document.getElementById('goldhen-fill')) {
+    var fill = document.createElement('div');
+    fill.id = 'goldhen-fill';
+    bar.appendChild(fill);
   }
 }
+
+function hostStart() {
+  setHostStatus('loading', 'Loading GoldHEN v2.4b19... Please Wait');
+}
+function hostOk() {
+  setHostStatus('loaded', 'GoldHEN v2.4b19 Loaded');
+}
 function hostAlready() {
-  var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) { m.className = "loaded"; m.innerHTML = '<div id="goldhen-fill"></div>'; }
+  setHostStatus('loaded', 'GoldHEN is Already Loaded');
+}
+function hostFail() {
+  setHostStatus('failed', 'Failed to Load GoldHEN. Restart Your Console');
 }
 
 window.onerror = function (message, source, line, column, error) {
@@ -81,14 +86,13 @@ function load_script(src) {
 
 async function load_file(src) {
   var res = await fetch(src);
-  if (!res.ok) {
-    throw new Error('HTTP ' + res.status + ': ' + src);
-  }
+  if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + src);
   var buf = await res.arrayBuffer();
   return new Uint8Array(buf);
 }
 
 async function main() {
+  hostStart();
   try {
     await new Promise(function (r) { setTimeout(r, 100); });
     await load_script('wobkot/misc.js');
