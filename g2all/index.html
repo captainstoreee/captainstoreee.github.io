@@ -100,11 +100,10 @@
     show("OFFLINE CACHE WAS REMOVED — CONNECT INTERNET AND REOPEN.", "error");
   });
   app.addEventListener("error", function () {
-    if (app.status === 1 || app.status === 4) {
-      launchHost();
-    } else {
-      show("OFFLINE CACHE INSTALL FAILED — CHECK INTERNET AND REOPEN THIS PAGE.", "error");
-    }
+    // A cache-manifest error must not block the online host.
+    // Try the local/online exploit files; their own status handlers update #msgs.
+    show("CACHE ERROR — TRYING TO START CAPTAIN STORE HOST...", "warning");
+    launchHost();
   });
 
   if (app.status === 1) {
@@ -117,7 +116,8 @@
   } else {
     show("FIRST-TIME SETUP: INSTALLING OFFLINE FILES...", "loading");
     try { app.update(); } catch (e) {
-      show("CACHE UPDATE ERROR — CONNECT INTERNET AND REOPEN.", "error");
+      show("CACHE UPDATE ERROR — TRYING TO START HOST...", "warning");
+      launchHost();
     }
   }
 })();
