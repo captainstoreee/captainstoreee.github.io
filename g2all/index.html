@@ -1,86 +1,64 @@
 <!DOCTYPE html>
 <html lang="en" manifest="wobkot.manifest">
 <head>
-<title>Captain Store | PS4 GoldHEN Host</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#030914">
+<title>Captain Store | PS4 GoldHEN Host</title>
 <link rel="stylesheet" href="host.css">
 </head>
 <body class="ps4-host-body">
 <main class="host-shell">
-  <header class="host-header">
-    <div class="brand-mark">CAPTAIN <span>STORE</span></div>
-  </header>
-  <section class="banner-stage" aria-label="Captain Store background">
-    <div class="banner-card">
-      <img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store">
-    </div>
-    <p id="msgs" class="goldhen-status" data-state="loading">CAPTAIN STORE: CHECKING OFFLINE FILES...</p>
-  </section>
+<header class="host-header"><div class="brand-mark">CAPTAIN <span>STORE</span></div></header>
+<section class="banner-stage" aria-label="Captain Store background">
+<div class="banner-card"><img class="captain-banner-img" src="../captain-banner.jpg" alt="Captain Store"></div>
+<p id="msgs" class="goldhen-status" data-state="loading">Loading GoldHEN v2.4b19... Please Wait</p>
+</section>
 </main>
+
 <script>
-(function () {
-  var ua = navigator.userAgent;
-  var match = ua.match(/PlayStation 4[ /]([\d.]+)/i);
-  var isPS4 = match !== null;
-  var fwVersion = isPS4 ? match[1] : "Unknown";
-  var fw = isPS4 ? parseFloat(fwVersion) : 0;
-  var app = window.applicationCache;
-
-  function show(message, state) {
-    var el = document.getElementById("msgs");
-    if (el) {
-      el.textContent = message;
-      el.setAttribute("data-state", state || "loading");
-    }
-  }
-
-  function load(src, module) {
-    var script = document.createElement("script");
-    if (module) script.type = "module";
-    script.src = src;
-    script.onerror = function () {
-      show("GOLDHEN ERROR: CONTENT NOT FOUND — " + src, "error");
-    };
-    document.head.appendChild(script);
-  }
-
-  if (!isPS4) {
-    show("CAPTAIN STORE HOST — PS4 ONLY", "success");
-    return;
-  }
-
-  if ((app && app.status === 0) || !app) {
-    if (fw >= 9.00 && fw <= 14.02) {
-      show("OFFLINE CACHE NOT INSTALLED — OPENING INSTALLER", "loading");
-      window.location.replace("cachewobkot.html");
-    } else if (fw === 5.05 || fw === 5.07) {
-      window.location.replace("cache505.html");
-    } else if (fw >= 7.00 && fw <= 8.52) {
-      window.location.replace("cache700.html");
-    } else {
-      show("UNSUPPORTED FIRMWARE: " + fwVersion, "error");
-    }
-    return;
-  }
-
-  if (fw === 14.04) {
-    show("FIRMWARE 14.04 — OPENING COMPATIBLE HOST", "loading");
-    window.location.replace("1404hen/index.html");
-  } else if (fw === 5.05 || fw === 5.07) {
-    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
-    load("505/exploit.js", false);
-  } else if (fw >= 7.00 && fw <= 8.52) {
-    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
-    load("700/alert.js", true);
-  } else if (fw >= 9.00 && fw <= 14.02) {
-    show("GOLDHEN STATUS: STARTING EXPLOIT...", "loading");
-    load("wobkot/main.js", false);
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+function onScriptError() {
+  var el = document.getElementById("msgs");
+  if (el) { el.textContent = "Content not Found! - Check Offline Cache ..."; el.setAttribute("data-state","error"); }
+}
+function setStatusState() {
+  var el = document.getElementById("msgs");
+  if (!el) return;
+  var t = (el.textContent || "").toLowerCase();
+  if (t.indexOf("loaded") >= 0 || t.indexOf("already loaded") >= 0 || t.indexOf("success") >= 0) el.setAttribute("data-state","success");
+  else if (t.indexOf("failed") >= 0 || t.indexOf("error") >= 0 || t.indexOf("not found") >= 0 || t.indexOf("unsupported") >= 0) el.setAttribute("data-state","error");
+  else el.setAttribute("data-state","loading");
+}
+var statusEl = document.getElementById("msgs");
+if (statusEl && window.MutationObserver) new MutationObserver(setStatusState).observe(statusEl,{childList:true,subtree:true,characterData:true});
+if (!isPS4) {
+  document.addEventListener("DOMContentLoaded", function(){ var e=document.getElementById("msgs"); if(e)e.textContent="PS4 HOST — FIRMWARE "+fwVersion; });
+} else {
+  if (window.applicationCache.status == "0") {
+    if (fwNum == 5.05 || fwNum == 5.07) window.location.replace("cache505.html");
+    else if (fwNum >= 7.00 && fwNum <= 8.52) window.location.replace("cache700.html");
+    else if (fwNum >= 9.00 && fwNum <= 14.02) window.location.replace("cachewobkot.html");
+    else if (fwNum == 14.04) window.location.replace("1404hen/index.html");
+    else { document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("msgs");if(e){e.textContent="Unsupported Firmware: "+fwVersion;e.setAttribute("data-state","error");}}); }
   } else {
-    show("UNSUPPORTED FIRMWARE: " + fwVersion, "error");
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      var script=document.createElement("script"); script.src="505/exploit.js"; script.onerror=onScriptError; document.head.appendChild(script);
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      var script=document.createElement("script"); script.type="module"; script.src="700/alert.js"; script.onerror=onScriptError; document.head.appendChild(script);
+    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+      var script=document.createElement("script"); script.src="wobkot/main.js"; script.onerror=onScriptError; document.head.appendChild(script);
+    } else if (fwNum == 14.04) {
+      window.location.replace("1404hen/index.html");
+    } else {
+      var e=document.getElementById("msgs"); if(e){e.textContent="Unsupported Firmware: "+fwVersion;e.setAttribute("data-state","error");}
+    }
   }
-})();
+}
 </script>
 </body>
 </html>
