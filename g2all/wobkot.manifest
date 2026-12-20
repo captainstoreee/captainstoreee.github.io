@@ -1,12 +1,12 @@
 CACHE MANIFEST
-# Captain Store mirror of GamerHack Wobkot host - revision 5
+# Captain Store mirror of GamerHack Wobkot host - revision 6
 CACHE:
 index.html
 cachewobkot.html
 host.css
 ../captain-banner.jpg
 ../waves.svg
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.bin
 wobkot/main.js
 wobkot/kernel.js
 wobkot/misc.js
