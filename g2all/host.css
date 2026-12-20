@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#020711;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+.ps4-host-body{min-height:100vh;min-height:100dvh}
+.host-shell{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;margin:0;padding:0;gap:0;position:relative}
+.host-header{height:clamp(58px,10vh,88px);flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;background:#030914;position:relative;z-index:2}
+.brand-mark{font-size:clamp(25px,4.5vw,43px);font-weight:1000;letter-spacing:clamp(2px,.5vw,6px);color:#fff;text-shadow:0 0 18px rgba(22,143,255,.55)}
+.brand-mark span{color:#168fff}
+.banner-stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
+.banner-card{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.captain-banner-img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;border:0;border-radius:0}
+.goldhen-status{position:absolute;z-index:3;left:0;right:0;bottom:0;width:100%;min-height:42px;margin:0;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(2,12,28,.86);border-top:2px solid #168fff;color:#d9efff!important;font-size:clamp(13px,2vw,18px);font-weight:900;line-height:1.35;text-align:center;text-shadow:0 0 12px rgba(22,143,255,.35);backdrop-filter:blur(5px)}
+.goldhen-status:before{content:"";width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#78caff;box-shadow:0 0 12px #168fff}
+.goldhen-status[data-state="loading"]:before{animation:captain-pulse 1s ease-in-out infinite}
+.goldhen-status[data-state="success"]{color:#45f28a!important;border-color:#20d66b}
+.goldhen-status[data-state="success"]:before{background:#45f28a;box-shadow:0 0 12px #20d66b}
+.goldhen-status[data-state="error"]{color:#ff8585!important;border-color:#e34242}
+.goldhen-status[data-state="warning"]{color:#ffd166!important;border-color:#d69c27}
+@keyframes captain-pulse{50%{opacity:.35;transform:scale(.72)}}
