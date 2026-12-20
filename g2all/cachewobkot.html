@@ -3,46 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
-<title>Captain Store | PS4 GoldHEN Offline Cache</title>
-<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#030914">
+<title>Captain Store | Offline Cache Installer</title>
+<link rel="stylesheet" href="host.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#020711;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.panel{width:min(900px,100%);padding:32px 24px;background:#071426;border:2px solid #168fff;border-radius:18px;box-shadow:0 0 32px #168fff33}
+.brand{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:3px;margin:0 0 12px}
+.brand span{color:#168fff}
+h1{font-size:clamp(20px,3vw,30px);margin:12px 0}
+#msgs{font-size:clamp(19px,3vw,28px);font-weight:800;color:#72c7ff;margin:24px 0}
+.track{height:18px;background:#14263c;border-radius:20px;overflow:hidden;margin:18px 0}
+#bar{height:100%;width:0;background:#168fff;transition:width .2s}
+.note{color:#c7d8e9;line-height:1.6}
+a{display:inline-block;margin-top:18px;padding:14px 26px;background:#168fff;color:#fff;text-decoration:none;font-weight:900;border-radius:10px}
+a[aria-disabled="true"]{opacity:.45;pointer-events:none}
+</style>
 </head>
-<body class="ps4-host-body">
-<script>
-history.replaceState(null,null,'index.html');
-var histlength=history.length;
-history.go(-histlength);
-function DLProgress(e){
-  var percent = e.total ? Math.round(e.loaded / e.total * 100) : 0;
-  document.getElementById("msgs").textContent = "Installing Offline Cache: " + percent + "%";
-}
-function DisplayCacheProgress(){
-  document.getElementById("msgs").textContent = "Cache Installed Successfully";
-  setTimeout(function(){
-    document.getElementById("msgs").textContent = "Close and re-open the PS4 browser.";
-  },1500);
-}
-window.applicationCache.addEventListener("progress",DLProgress,false);
-window.applicationCache.oncached=DisplayCacheProgress;
-window.applicationCache.onupdateready=DisplayCacheProgress;
-window.applicationCache.onerror=function(){
-  document.getElementById("msgs").textContent = "Cache installation error. Clear browser data and try again.";
-};
-</script>
-<main class="host-shell">
-  <header class="host-header">
-    <div class="brand-mark">CAPTAIN <span>STORE</span></div>
-    <h1 class="host-title">PLAYSTATION EXPLOIT HOST</h1>
-    <p class="goldhen-status">OFFLINE CACHE INSTALLATION</p>
-  </header>
-  <section class="firmware-panel">
-    <p id="msgs" class="goldhen-status">Starting Cache Installation...</p>
-    <p>Current host payload range: PS4 firmware 9.00 to 14.02.</p>
-  </section>
-  <footer class="host-footer">
-    <p class="footer-note">Captain Store • Mall El Serag • Diamond Mall El Shorouk</p>
-    <div class="ps4-bar"><span>CAPTAIN STORE</span><span>GoldHEN Offline Cache</span></div>
-  </footer>
+<body>
+<main class="panel">
+  <p class="brand">CAPTAIN <span>STORE</span></p>
+  <h1>PS4 OFFLINE CACHE INSTALLER</h1>
+  <p id="msgs">Preparing offline files...</p>
+  <div class="track"><div id="bar"></div></div>
+  <p class="note">Keep the internet connected until the cache installation reaches 100%. When it finishes, open the host again, then you can disconnect the internet.</p>
+  <a id="openHost" href="index.html" aria-disabled="true">OPEN CAPTAIN STORE HOST</a>
 </main>
+<script>
+(function(){
+  var msg=document.getElementById('msgs');
+  var bar=document.getElementById('bar');
+  var link=document.getElementById('openHost');
+  var app=window.applicationCache;
+  function ready(text){
+    msg.textContent=text;
+    bar.style.width='100%';
+    link.setAttribute('aria-disabled','false');
+  }
+  function progress(e){
+    if(e.lengthComputable && e.total>0){
+      var p=Math.max(0,Math.min(100,Math.round(e.loaded/e.total*100)));
+      bar.style.width=p+'%';
+      msg.textContent='Installing offline cache: '+p+'%';
+    }else{
+      msg.textContent='Downloading offline files...';
+    }
+  }
+  if(!app){
+    msg.textContent='This PS4 browser does not expose Application Cache. Offline mode cannot be installed here.';
+    return;
+  }
+  app.addEventListener('checking',function(){msg.textContent='Checking Captain Store offline files...';});
+  app.addEventListener('downloading',function(){msg.textContent='Downloading offline files...';});
+  app.addEventListener('progress',progress);
+  app.addEventListener('cached',function(){ready('OFFLINE CACHE INSTALLED SUCCESSFULLY');});
+  app.addEventListener('updateready',function(){
+    try{app.swapCache();}catch(e){}
+    ready('OFFLINE CACHE UPDATED SUCCESSFULLY');
+  });
+  app.addEventListener('noupdate',function(){ready('OFFLINE CACHE IS ALREADY INSTALLED');});
+  app.addEventListener('error',function(){
+    msg.textContent='CACHE INSTALLATION FAILED — Keep internet on and check the cache files.';
+    bar.style.width='0%';
+  });
+  if(app.status===1 || app.status===4){
+    ready('OFFLINE CACHE IS ALREADY INSTALLED');
+  }else{
+    msg.textContent='Starting offline cache download...';
+    try{app.update();}catch(e){msg.textContent='Could not start cache download: '+e.message;}
+  }
+})();
+</script>
 </body>
 </html>
