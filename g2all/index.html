@@ -30,7 +30,7 @@
         if (started) return;
         started = true;
 
-        var match = navigator.userAgent.match(/PlayStation\\s+4[ /]([0-9.]+)/i);
+        var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
         if (!match) {
             show("Unsupported PlayStation firmware", "yellow");
             return;
@@ -95,7 +95,7 @@
     }, false);
 
     if (appCache.status === appCache.UNCACHED) {
-        var match = navigator.userAgent.match(/PlayStation\\s+4[ /]([0-9.]+)/i);
+        var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
         var fw = match ? parseFloat(match[1]) : 0;
         if (fw === 5.05 || fw === 5.07) location.replace("cache505.html");
         else if (fw >= 7.00 && fw <= 8.52) location.replace("cache700.html");
