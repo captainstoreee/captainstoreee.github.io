@@ -1,11 +1,12 @@
 CACHE MANIFEST
-# Captain Store cache v11
+# Captain Store cache v12
 
 CACHE:
 GoldHEN.svg
 style.css
 goldhen_2.4b19.bin
 index.html
+cachewobkot.html
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js
