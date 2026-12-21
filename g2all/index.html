@@ -87,10 +87,14 @@
     }, false);
 
     appCache.addEventListener("error", function () {
-        // Keep using the installed cache if a background refresh fails.
+        // A failed background update must not block an already-installed cache.
         if (appCache.status === appCache.UNCACHED) {
             show("Offline Cache missing. Connect Internet to install it.", "yellow");
+            return;
         }
+        // Continue with the installed offline copy when cache refresh fails.
+        show("Using installed Offline Cache. Starting GoldHEN...");
+        startGoldHEN();
     }, false);
 
     if (appCache.status === appCache.UNCACHED) {
