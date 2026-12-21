@@ -10,72 +10,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<div id="goldhen-status" role="status" aria-live="polite">Loading GoldHEN v2.4b19... Please Wait</div>
+<div id="goldhen-status" role="status" aria-live="polite">Checking Offline Cache...</div>
 <div id="msgs" class="loading" aria-label="GoldHEN status"><div id="goldhen-fill"></div></div>
 <script>
 (function () {
     var statusText = document.getElementById("goldhen-status");
-    function show(text, color) {
-        if (statusText) {
-            statusText.textContent = text;
-            statusText.title = text;
-            if (color) statusText.style.color = color;
-        }
-    }
-
-    var match = navigator.userAgent.match(/PlayStation\s+4[ /]([0-9.]+)/i);
-    if (!match) {
-        show("Unsupported PlayStation firmware");
-        return;
-    }
-
-    var fwVersion = match[1];
-    var fwNum = parseFloat(fwVersion);
     var appCache = window.applicationCache;
+    var started = false;
+    var reloadingForUpdate = false;
+
+    function show(message, color) {
+        if (!statusText) return;
+        statusText.textContent = message;
+        statusText.title = message;
+        if (color) statusText.style.color = color;
+    }
+
+    function startGoldHEN() {
+        if (started) return;
+        started = true;
+
+        var match = navigator.userAgent.match(/PlayStation\\s+4[ /]([0-9.]+)/i);
+        if (!match) {
+            show("Unsupported PlayStation firmware", "yellow");
+            return;
+        }
+
+        var fwVersion = match[1];
+        var fwNum = parseFloat(fwVersion);
+        var src = null;
+
+        if (fwNum === 5.05 || fwNum === 5.07) {
+            src = "505/exploit.js";
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            src = "700/alert.js";
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            src = "wobkot/main.js";
+        } else {
+            show("Firmware " + fwVersion + " is not supported", "yellow");
+            return;
+        }
+
+        show("Starting GoldHEN on firmware " + fwVersion + "...");
+        var script = document.createElement("script");
+        if (src === "700/alert.js") script.type = "module";
+        script.src = src;
+        script.onerror = function () {
+            show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow");
+        };
+        script.onload = function () {
+            if (src !== "wobkot/main.js") show("GoldHEN loader started...");
+        };
+        document.head.appendChild(script);
+    }
 
     if (!appCache) {
-        show("Offline cache is not available");
+        show("Offline Cache is not supported by this browser", "yellow");
         return;
     }
+
+    appCache.addEventListener("cached", function () {
+        show("Offline Cache ready. Starting GoldHEN...");
+        startGoldHEN();
+    }, false);
+
+    appCache.addEventListener("noupdate", function () {
+        startGoldHEN();
+    }, false);
+
+    appCache.addEventListener("updateready", function () {
+        if (reloadingForUpdate) return;
+        reloadingForUpdate = true;
+        try { appCache.swapCache(); } catch (e) {}
+        show("Cache updated. Reloading...");
+        location.reload();
+    }, false);
+
+    appCache.addEventListener("error", function () {
+        if (appCache.status === appCache.UNCACHED) {
+            show("Offline Cache missing. Connect Internet to install it.", "yellow");
+        } else {
+            show("Offline Cache update failed. Reconnect Internet, then reopen.", "yellow");
+        }
+    }, false);
 
     if (appCache.status === appCache.UNCACHED) {
-        if (fwNum === 5.05 || fwNum === 5.07) {
-            location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            location.replace("cachewobkot.html");
-        } else {
-            show("Firmware " + fwVersion + " is not supported");
-        }
+        var match = navigator.userAgent.match(/PlayStation\\s+4[ /]([0-9.]+)/i);
+        var fw = match ? parseFloat(match[1]) : 0;
+        if (fw === 5.05 || fw === 5.07) location.replace("cache505.html");
+        else if (fw >= 7.00 && fw <= 8.52) location.replace("cache700.html");
+        else if (fw >= 9.00 && fw <= 14.02) location.replace("cachewobkot.html");
+        else show("Unsupported PlayStation firmware", "yellow");
         return;
     }
 
-    var src = null;
-    if (fwNum === 5.05 || fwNum === 5.07) {
-        src = "505/exploit.js";
-    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        src = "700/alert.js";
-    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        src = "wobkot/main.js";
-    } else {
-        show("Firmware " + fwVersion + " is not supported");
+    if (appCache.status === appCache.CHECKING || appCache.status === appCache.DOWNLOADING) {
+        show("Preparing Offline Cache. Please Wait...");
         return;
     }
 
-    show("Starting GoldHEN on firmware " + fwVersion + "...");
-    var script = document.createElement("script");
-    if (src === "700/alert.js") script.type = "module";
-    script.src = src;
-    script.onerror = function () {
-        show("GoldHEN files failed to load. Reinstall Offline Cache.", "yellow");
-    };
-    script.onload = function () {
-        if (src !== "wobkot/main.js") {
-            show("GoldHEN loader started...");
-        }
-    };
-    document.head.appendChild(script);
+    if (appCache.status === appCache.OBSOLETE) {
+        show("Offline Cache is obsolete. Connect Internet and reinstall.", "yellow");
+        return;
+    }
+
+    startGoldHEN();
 })();
 </script>
 </body>
