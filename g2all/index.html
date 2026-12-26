@@ -46,6 +46,11 @@
             src = "700/alert.js";
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             src = "wobkot/main.js";
+        } else if (fwNum === 14.04) {
+            // Firmware 14.04 has its own dedicated page and cache group.
+            // Route by firmware, not chassis: Slim / Fat / Pro use the same entry.
+            location.replace("1404hen/index.html");
+            return;
         } else {
             show("Firmware " + fwVersion + " is not supported", "yellow");
             return;
