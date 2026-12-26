@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Captain Store cache v15
+# Captain Store cache v16 - includes 14.04 entry page
 
 CACHE:
 GoldHEN.svg
@@ -7,6 +7,7 @@ style.css
 goldhen_2.4b19.bin
 index.html
 cachewobkot.html
+1404hen/index.html
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js
